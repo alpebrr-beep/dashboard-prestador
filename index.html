@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Premium • Leroy Merlin</title>
+    <meta name="description" content="Sistema completo de gestão para prestadores de serviços Leroy Merlin">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230055a4' width='100' height='100'/><text x='50' y='60' font-size='60' font-weight='bold' text-anchor='middle' fill='%23ffcc00'>LM</text></svg>" type="image/svg+xml">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/tables.css">
+<link rel="stylesheet" href="css/forms.css">
+<link rel="stylesheet" href="css/agenda.css">   <!-- ADICIONE ESTA LINHA -->
+<link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+    <!-- jsPDF -->
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.6.0/jspdf.plugin.autotable.min.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="assets/logo/leroy-merlin-logo.png.jpeg" alt="Leroy Merlin">
+            </div>
+            <div class="logo-text">
+    <div><h1>Leroy Merlin</h1><p>Prestadores • Serviços</p></div>
+  </div>
+        </div>
+                       <button class="sidebar-toggle" id="sidebarToggle" aria-label="Recolher sidebar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-title">Visão Geral</span>
+                    <button class="nav-item active" data-module="dashboard">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                        <span>Dashboard</span>
+                        <span class="nav-badge">●</span>
+                    </button>
+                    <button class="nav-item" data-module="prestadores">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        <span>Prestadores</span>
+                    </button>
+                    <button class="nav-item" data-module="clientes">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <span>Clientes</span>
+                    </button>
+                    <button class="nav-item" data-module="agenda">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                        <span>Agenda</span>
+                    </button>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Gestão</span>
+                    <button class="nav-item" data-module="ordens">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        <span>Ordens de Serviço</span>
+                    </button>
+                    <button class="nav-item" data-module="financeiro">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        <span>Financeiro</span>
+                    </button>
+                    <button class="nav-item" data-module="comissoes">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                        <span>Comissões</span>
+                    </button>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Qualidade</span>
+                    <button class="nav-item" data-module="checklist">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span>Checklist</span>
+                    </button>
+                    <button class="nav-item" data-module="sla">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                        <span>SLA & Qualidade</span>
+                    </button>
+                    <button class="nav-item" data-module="performance">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-7"/></svg>
+                        <span>Performance</span>
+                    </button>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Operação</span>
+                    <button class="nav-item" data-module="operacao">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        <span>Operação</span>
+                    </button>
+                    <button class="nav-item" data-module="agenda-tecnica">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                        <span>Agenda Técnica</span>
+                    </button>
+                    <button class="nav-item" data-module="regioes">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Controle por Região</span>
+                    </button>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-title">Documentos</span>
+                    <button class="nav-item" data-module="fotos">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        <span>Fotos</span>
+                    </button>
+                    <button class="nav-item" data-module="assinatura">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        <span>Assinatura Digital</span>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <div class="user-avatar">AM</div>
+                    <div class="user-info">
+                        <span class="user-name">Ana Martins</span>
+                        <span class="user-role">Coordenadora</span>
+                    </div>
+                    <button class="user-settings" aria-label="Configurações">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    </button>
+                </div>
+                <button class="theme-toggle" id="themeToggle">
+                    <span class="theme-icon">🌙</span>
+                    <span class="theme-label">Modo escuro</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+<main class="main">
+    <!-- TOPBAR -->
+    <div class="topbar reveal">
+        <label class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="searchGlobal" placeholder="Buscar prestador, ordem, cliente ou categoria..."/>
+        </label>
+        <div class="top-actions">
+            <button class="ghost-btn" type="button" onclick="document.querySelector('[data-module=ordens]')?.click()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+                Nova OS
+            </button>
+            <button class="theme-toggle" id="themeToggleTopbar" type="button">
+                <span id="themeIcon">🌙</span>
+                <span id="themeLabel">Modo escuro</span>
+            </button>
+            <div class="profile">
+                <div class="avatar">AM</div>
+                <div><small>Coordenadora de serviços</small><strong>Ana Martins</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero reveal">
+        <div class="hero-inner">
+            <div class="hero-copy">
+                <div>
+                    <span class="eyebrow">🌿 Operação nacional • Julho 2025</span>
+                    <h2>Painel premium para rede de prestadores.</h2>
+                    <p>Monitore produtividade, qualidade, custo e SLA dos serviços instalados pela rede Leroy Merlin com uma experiência refinada em tema claro e escuro.</p>
+                    <div class="hero-actions">
+                        <button class="primary-btn" type="button" onclick="gerarPDFCompleto()">📄 Exportar visão executiva</button>
+                        <button class="secondary-btn" type="button" onclick="document.querySelector('[data-module=performance]')?.click()">Filtrar por região</button>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-side">
+                <div class="mini-panel">
+                    <div class="mini-row">
+                        <span class="mini-label">Serviços concluídos hoje</span>
+                        <span class="mini-meta">Meta 92%</span>
+                    </div>
+                    <strong id="servicosHoje">1.284</strong>
+                </div>
+                <div class="mini-panel">
+                    <div class="mini-row">
+                        <span class="mini-label">Satisfação média</span>
+                        <span class="mini-meta">Últimos 30 dias</span>
+                    </div>
+                    <strong>4,8 / 5 ⭐</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METRICS -->
+    <section class="metrics reveal">
+        <article class="metric">
+            <div>
+                <div class="label">Ordens ativas</div>
+                <div class="value" id="ordensAtivas">3.482</div>
+            </div>
+            <span class="delta">↑ 12,4% vs semana passada</span>
+        </article>
+        <article class="metric">
+            <div>
+                <div class="label">Tempo médio</div>
+                <div class="value">2h 18m</div>
+            </div>
+            <span class="delta">↓ 18 min de melhoria</span>
+        </article>
+        <article class="metric">
+            <div>
+                <div class="label">SLA cumprido</div>
+                <div class="value">94,6%</div>
+            </div>
+            <span class="delta">↑ 3,1% estabilidade</span>
+        </article>
+        <article class="metric">
+            <div>
+                <div class="label">Retrabalho</div>
+                <div class="value">2,8%</div>
+            </div>
+            <span class="delta">↓ 0,6% no mês</span>
+        </article>
+    </section>
+
+    <!-- ═══ TAB: DASHBOARD (default) ═══ -->
+    <div class="tab-body active" id="tab-dashboard">
+        <section class="content-grid">
+            <!-- Painel: Serviços por prestador -->
+            <article class="panel reveal">
+                <div class="panel-head">
+                    <div>
+                        <h3>Serviços por prestador</h3>
+                        <p>Volume consolidado dos parceiros com melhor desempenho operacional.</p>
+                    </div>
+                    <div class="chip-tabs">
+                        <button class="chip active" type="button">7 dias</button>
+                        <button class="chip" type="button">30 dias</button>
+                        <button class="chip" type="button">90 dias</button>
+                    </div>
+                </div>
+                <div class="bar-chart" id="barChart">
+                    <div class="bar-col">
+                        <div class="bar bar-height-56" data-value="486 OS"></div>
+                        <div class="bar-label">Alpha</div>
+                    </div>
+                    <div class="bar-col">
+                        <div class="bar bar-height-84" data-value="732 OS"></div>
+                        <div class="bar-label">Construtec</div>
+                    </div>
+                    <div class="bar-col">
+                        <div class="bar bar-height-65" data-value="564 OS"></div>
+                        <div class="bar-label">Nova Casa</div>
+                    </div>
+                    <div class="bar-col">
+                        <div class="bar bar-height-92" data-value="801 OS"></div>
+                        <div class="bar-label">Prática</div>
+                    </div>
+                    <div class="bar-col">
+                        <div class="bar bar-height-71" data-value="617 OS"></div>
+                        <div class="bar-label">Reforma+</div>
+                    </div>
+                    <div class="bar-col">
+                        <div class="bar bar-height-48" data-value="412 OS"></div>
+                        <div class="bar-label">InstalaLar</div>
+                    </div>
+                </div>
+                <div class="section-footer">
+                    <span id="chartFooter">Pico operacional entre terça e quinta-feira.</span>
+                    <div class="dot-grid">
+                        <i class="active"></i><i class="active"></i><i class="active"></i><i class="active"></i>
+                        <i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Painel: Funil operacional -->
+            <article class="panel reveal">
+                <div class="panel-head">
+                    <div>
+                        <h3>Funil operacional</h3>
+                        <p>Status das ordens por etapa.</p>
+                    </div>
+                </div>
+                <div class="funnel-wrap">
+                    <div class="funnel-step">
+                        <div class="funnel-top">
+                            <span>Ordens abertas</span>
+                            <span id="ordensAbertas">1.420</span>
+                        </div>
+                        <div class="progress"><i class="progress-width-100"></i></div>
+                    </div>
+                    <div class="funnel-step funnel-width-88">
+                        <div class="funnel-top">
+                            <span>Em agendamento</span>
+                            <span id="emAgendamento">1.108</span>
+                        </div>
+                        <div class="progress"><i class="progress-width-78"></i></div>
+                    </div>
+                    <div class="funnel-step funnel-width-76">
+                        <div class="funnel-top">
+                            <span>Em execução</span>
+                            <span id="emExecucao">864</span>
+                        </div>
+                        <div class="progress"><i class="progress-width-61"></i></div>
+                    </div>
+                    <div class="funnel-step funnel-width-64">
+                        <div class="funnel-top">
+                            <span>Finalizadas</span>
+                            <span id="finalizadas">823</span>
+                        </div>
+                        <div class="progress"><i class="progress-width-52"></i></div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Tabela: Prestadores em destaque -->
+            <article class="panel table-panel reveal">
+                <div class="panel-head">
+                    <div>
+                        <h3>Prestadores em destaque</h3>
+                        <p>Qualidade, custo médio, volume e taxa de retrabalho por parceiro.</p>
+                    </div>
+                    <button class="ghost-btn" type="button" onclick="exportarCSV()">⬇ Baixar CSV</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Prestador</th>
+                                <th>Categoria</th>
+                                <th>Serviços</th>
+                                <th>Avaliação</th>
+                                <th>Custo médio</th>
+                                <th>Retrabalho</th>
+                                <th>Status SLA</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaPrestadores">
+                            <tr>
+                                <td>
+                                    <div class="provider">
+                                        <div class="provider-badge">A</div>
+                                        <div>
+                                            <strong>Alpha Instalações</strong>
+                                            <div class="muted">São Paulo • Capital</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Instalação elétrica</td>
+                                <td><span class="kpi-inline">486</span></td>
+                                <td>4,9/5</td>
+                                <td>R$ 218</td>
+                                <td>1,4%</td>
+                                <td><span class="status good">Dentro do prazo</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="provider">
+                                        <div class="provider-badge">C</div>
+                                        <div>
+                                            <strong>Construtec Pro</strong>
+                                            <div class="muted">Campinas • Interior</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Marcenaria e montagem</td>
+                                <td><span class="kpi-inline">732</span></td>
+                                <td>4,7/5</td>
+                                <td>R$ 304</td>
+                                <td>2,1%</td>
+                                <td><span class="status good">Acima da meta</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="provider">
+                                        <div class="provider-badge">N</div>
+                                        <div>
+                                            <strong>Nova Casa Serviços</strong>
+                                            <div class="muted">Rio de Janeiro • Zona Oeste</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Hidráulica</td>
+                                <td><span class="kpi-inline">564</span></td>
+                                <td>4,6/5</td>
+                                <td>R$ 267</td>
+                                <td>3,3%</td>
+                                <td><span class="status warn">Atenção</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="provider">
+                                        <div class="provider-badge">P</div>
+                                        <div>
+                                            <strong>Prática Obras</strong>
+                                            <div class="muted">Belo Horizonte • Centro</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Pisos e revestimentos</td>
+                                <td><span class="kpi-inline">801</span></td>
+                                <td>4,8/5</td>
+                                <td>R$ 352</td>
+                                <td>1,9%</td>
+                                <td><span class="status good">Excelente</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="provider">
+                                        <div class="provider-badge">R</div>
+                                        <div>
+                                            <strong>Reforma+ Express</strong>
+                                            <div class="muted">Curitiba • Metropolitano</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Pintura e acabamento</td>
+                                <td><span class="kpi-inline">617</span></td>
+                                <td>4,2/5</td>
+                                <td>R$ 189</td>
+                                <td>4,8%</td>
+                                <td><span class="status bad">Abaixo do ideal</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="section-footer">
+                    <span id="tableFooter">Exibindo 5 de 24 prestadores ativos.</span>
+                </div>
+            </article>
+        </section>
+    </div>
+
+    <!-- ===== MODULE CONTAINER (para os outros módulos) ===== -->
+    <div id="moduleContainer">
+        <div id="moduleContent"></div>
+    </div>
+</main>
+    <!-- ===== TOAST CONTAINER ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ===== MODAL CONTAINER ===== -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalContent">
+        <div class="modal-header">
+            <h2 id="modalTitle">Título do Modal</h2>
+            <button class="modal-close" id="modalClose" aria-label="Fechar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="modal-body" id="modalBody">
+            <!-- Conteúdo do modal será injetado aqui -->
+        </div>
+        <div class="modal-footer" id="modalFooter">
+            <button class="btn btn-ghost" id="modalCancel">Cancelar</button>
+            <button class="btn btn-primary" id="modalConfirm">Salvar</button>
+        </div>
+    </div>
+</div>
+
+    <!-- ===== LOADER ===== -->
+    <div class="loader-overlay" id="loaderOverlay">
+        <div class="loader-spinner"></div>
+        <p class="loader-text">Carregando...</p>
+    </div>
+
+    <!-- ===== SKELETON LOADING ===== -->
+    <div class="skeleton-container skeleton-hidden" id="skeletonContainer">
+        <div class="skeleton-grid">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+        </div>
+        <div class="skeleton-table">
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+        </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script src="js/config.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/crud.js"></script>
+    <script src="js/graficos.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/clientes.js"></script>
+    <script src="js/prestadores.js"></script>
+    <script src="js/agenda.js"></script>
+    <script src="js/comissoes.js"></script>
+    <script src="js/checklist.js"></script>
+    <script src="js/fotos.js"></script>
+    <script src="js/assinatura.js"></script>
+    <script src="js/ordens.js"></script>
+    <script src="js/performance.js"></script>
+    <script src="js/operacao.js"></script>
+    <script src="js/sla.js"></script>
+    <script src="js/agenda-tecnica.js"></script>
+    <script src="js/financeiro.js"></script>
+    <script src="js/regioes.js"></script>
+    <script src="js/exportar.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+    // Verificar módulos carregados
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('🔍 Verificando módulos carregados:');
+        const modules = [
+            'DashboardModule',
+            'PrestadoresModule', 
+            'ClientesModule',
+            'OrdensModule',
+            'AgendaModule',
+            'FinanceiroModule',
+            'ComissoesModule',
+            'ChecklistModule',
+            'FotosModule',
+            'AssinaturaModule',
+            'PerformanceModule',
+            'SLAModule',
+            'RegioesModule'
+        ];
+        
+        modules.forEach(name => {
+            const exists = typeof window[name] !== 'undefined';
+            console.log(`${exists ? '✅' : '❌'} ${name}: ${exists ? 'Carregado' : 'Não encontrado'}`);
+        });
+    });
+</script>
+</body>
+</html>
